@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Blue Bucks Sportsbook</title>
+
+<style>
+body {
+  background-color: #0a1a2f;
+  color: white;
+  font-family: Arial;
+  text-align: center;
+  padding: 20px;
+}
+
+h1 {
+  color: #4da3ff;
+}
+
+button {
+  padding: 8px 14px;
+  margin: 5px;
+  border: none;
+  border-radius: 6px;
+  background-color: #1e90ff;
+  color: white;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #63b3ff;
+}
+
+.section {
+  margin-top: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>💙 Blue Bucks Sportsbook</h1>
+
+<div class="section">
+  <p>Balance: <span id="balance">1000</span> Blue Bucks</p>
+</div>
+
+<div class="section">
+  <button onclick="bet(150)">Bet Lakers (+150)</button>
+  <button onclick="bet(-120)">Bet Celtics (-120)</button>
+</div>
+
+<div class="section">
+  <p id="stats"></p>
+</div>
+
+<script>
+let balance = 1000;
+let wins = 0;
+let losses = 0;
+
+function bet(odds) {
+  let amount = prompt("Enter bet amount:");
+  amount = Number(amount);
+
+  if (!amount || amount <= 0) {
+    alert("Invalid amount");
+    return;
+  }
+
+  if (amount > balance) {
+    alert("Not enough Blue Bucks");
+    return;
+  }
+
+  let win = Math.random() > 0.5;
+
+  if (win) {
+    let payout = odds > 0 ? amount * (odds / 100) : amount * (100 / Math.abs(odds));
+    payout = Math.round(payout);
+    balance += payout;
+    wins++;
+    alert("You WON " + payout + " Blue Bucks!");
+  } else {
+    balance -= amount;
+    losses++;
+    alert("You LOST!");
+  }
+
+  document.getElementById("balance").textContent = balance;
+
+  let total = wins + losses;
+  let winPercent = total > 0 ? Math.round((wins / total) * 100) : 0;
+
+  document.getElementById("stats").textContent =
+    "Wins: " + wins +
+    " | Losses: " + losses +
+    " | Win %: " + winPercent + "%";
+}
+</script>
+
+</body>
+</html>
